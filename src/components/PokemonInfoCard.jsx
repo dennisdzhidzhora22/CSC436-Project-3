@@ -1,4 +1,4 @@
-export default function PokemonCard() {
+export default function PokemonInfoCard({ url }) {
     return (
         <article>
             testabc
