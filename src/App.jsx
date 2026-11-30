@@ -51,8 +51,11 @@ function App() {
         <section className="pokedex-grid">
           <div className="filters">
             <input type="text" value={searchQuery} placeholder="Search" 
-              onChange={(e) => setSearchQuery(e.target.value)} />
+              onChange={(e) => {setSearchQuery(e.target.value); setPage(1)}} />
           </div>
+          <button onClick={() => setPage(prevPage => prevPage + 1)} >+</button>
+          <p>Page {page}</p>
+          <button onClick={() => setPage(prevPage => Math.max(1, prevPage - 1))} >-</button>
           test123
 
           <p>{loading ? "Loading" : "Not loading"}</p>
