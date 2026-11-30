@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { cachedFetch } from '../pokemonCache'
 
 function capitalize(str) {
     return str[0].toUpperCase() + str.slice(1)
@@ -20,9 +21,7 @@ export default function PokemonInfoCard({ url = "", name }) {
                 setLoading(true)
                 setError(null)
 
-                const res = await fetch(url)
-                if (!res.ok) throw new Error("HTTP " + res.status)
-                const data = await res.json()
+                const data = await cachedFetch(url)
                 if (alive) setPokemonInfo(data)
             } catch(err) {
                 if (alive) setError(err.message)
