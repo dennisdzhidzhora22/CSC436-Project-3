@@ -4,43 +4,44 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
-import PokemonCard from './components/PokemonCard.jsx'
+import PokemonInfoCard from './components/PokemonInfoCard.jsx'
 import PokedexInfoSidebar from './components/PokedexInfoSidebar.jsx'
 import './App.css'
 
 function App() {
   const [searchQuery, setSearchQuery] = useState("")
+  const [page, setPage] = useState(1)
+  const itemsPerPage = 25
 
   const [pokemon, setPokemon] = useState([])
   const [loading, setLoading] = useState(true) 
   const [error, setError] = useState(null)
 
+  // Fetch references to all Pokemon (not their actual data yet)
   useEffect(() => {
-    let alive = true
-
     async function load() {
-      await new Promise(resolve => setTimeout(resolve, 200))
-      if (!alive) return
-
       try {
         setLoading(true)
         setError(null)
 
-        const res = await fetch("https://pokeapi.co/api/v2/pokemon?limit=25")
+        const res = await fetch("https://pokeapi.co/api/v2/pokemon?limit=1351")
         if (!res.ok) throw new Error("HTTP " + res.status)
         const data = await res.json()
-        if (alive) setPokemon(data.results)
+        setPokemon(data.results)
 
       } catch(err) {
-        if (alive) setError(err.message)
+        setError(err.message)
       } finally {
-        if (alive) setLoading(false)
+        setLoading(false)
       }
     }
     load()
-
-    return () => { alive = false }
   }, [])
+
+  // Filter references to Pokemon that are visible by searchQuery and page
+  const query = searchQuery.toLowerCase().trim();
+  const filteredPokemon = query ? pokemon.filter((p) => p.name.toLowerCase().includes(query)) : pokemon
+  const visiblePokemon = filteredPokemon.slice((page - 1) * itemsPerPage, page * itemsPerPage)
 
   return (
     <div className="app">
@@ -57,6 +58,8 @@ function App() {
           <p>{loading ? "Loading" : "Not loading"}</p>
           <p>{error != null ? error : ""}</p>
           <p>{pokemon.length !== 0 ? "We have the Pokemon" : "Blank"}</p>
+
+          {visiblePokemon.map((pkmn) => <PokemonInfoCard key={pkmn.url} url={pkmn.url} name={pkmn.name} />)}
         </section>
 
         <PokedexInfoSidebar />

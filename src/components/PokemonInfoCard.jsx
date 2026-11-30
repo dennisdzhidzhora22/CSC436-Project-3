@@ -1,7 +1,7 @@
-export default function PokemonInfoCard({ url }) {
+export default function PokemonInfoCard({ url, name }) {
     return (
         <article>
-            testabc
+            {name}
         </article>
     )
 }
