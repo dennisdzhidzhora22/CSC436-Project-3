@@ -3,7 +3,7 @@ import { cachedFetch } from '../pokemonCache'
 
 export default function useFetch(url, delay = 0) {
   const [data, setData] = useState(null)
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
   useEffect(() => {
@@ -18,9 +18,7 @@ export default function useFetch(url, delay = 0) {
         setError(null)
 
         const res = await cachedFetch(url)
-        if (!res.ok) throw new Error("HTTP " + res.status)
-        const data = await res.json()
-        if (alive) setData(data)
+        if (alive) setData(res)
       } catch(err) {
         if (alive) setError(err.message)
       } finally {
