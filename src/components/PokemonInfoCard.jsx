@@ -1,45 +1,23 @@
 import { useState, useEffect } from 'react'
 import { cachedFetch } from '../pokemonCache'
+import useFetch from '../hooks/useFetch'
 
 function capitalize(str) {
+    if (str.length === 0) {
+        return str
+    }
     return str[0].toUpperCase() + str.slice(1)
 }
 
 export default function PokemonInfoCard({ url = "", name }) {
-    const [pokemonInfo, setPokemonInfo] = useState({})
-    const [loading, setLoading] = useState(false)
-    const [error, setError] = useState(null)
-
-    useEffect(() => {
-        let alive = true
-
-        async function loadPokemonInfo() {
-            await new Promise(resolve => setTimeout(resolve, 200))
-            if (!alive) return
-
-            try {
-                setLoading(true)
-                setError(null)
-
-                const data = await cachedFetch(url)
-                if (alive) setPokemonInfo(data)
-            } catch(err) {
-                if (alive) setError(err.message)
-            } finally {
-                if (alive) setLoading(false)
-            }
-        }
-        loadPokemonInfo()
-
-        return () => { alive = false }
-    }, [url])
+    const { data: pokemonInfo, loading, error } = useFetch(url, 200)
 
     return (
         <article>
             <br/>
-            <p>{pokemonInfo.name ? capitalize(pokemonInfo.name) : ""}</p>
+            <p>{pokemonInfo?.name && capitalize(pokemonInfo.name)}</p>
             <p>{loading ? "Loading..." : "Loaded"}</p>
-            <p>{error ? error : ""}</p>
+            <p>{error}</p>
             <br/>
         </article>
     )
