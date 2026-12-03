@@ -8,7 +8,7 @@ function capitalize(str) {
     return str[0].toUpperCase() + str.slice(1)
 }
 
-export default function PokemonInfoCard({ url = "", name }) {
+export default function PokemonInfoCard({ url = "" }) {
     const { data: pokemonInfo, loading, error } = useFetch(url, 200)
 
     return (
