@@ -43,7 +43,9 @@ function App() {
           <p>{error != null ? error : ""}</p>
           <p>{pokemon && pokemon.length !== 0 ? "We have the Pokemon" : "Blank"}</p>
 
-          {visiblePokemon.map((pkmn) => <PokemonInfoCard key={pkmn.url} url={pkmn.url} name={pkmn.name} />)}
+          <div className="pokedex-cards">
+            {visiblePokemon.map((pkmn) => <PokemonInfoCard key={pkmn.url} url={pkmn.url} name={pkmn.name} />)}
+          </div>
         </section>
 
         <PokedexInfoSidebar />

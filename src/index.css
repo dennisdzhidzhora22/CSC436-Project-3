@@ -13,7 +13,7 @@ body {
     background: #f7f6f2;
 }
 
-.site-header { 
+.site-header {
     grid-area: body-header;
     padding: 1rem; margin: 1rem; padding-left: 1.5rem;
     background: #ff8000; color: #ffffff;
@@ -30,19 +30,34 @@ body {
     margin: 1rem;
 }
 
-.pokedex-grid { 
+.pokedex-grid {
     grid-area: layout-main; background: #e9e9e9;
     border-radius: 2rem 0 3rem 0;
     padding: 1rem;
 }
+.pokedex-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+}
+.pokemon-info-card {
+    display: flex; flex-direction: column;
+    background: #f7f6f2
+}
+.pokemon-info-card-img {
+    max-height: 200px;
+    max-width: 200px;
+    align-self: center;
+    margin: auto;
+}
 
-.pokedex-info { 
+.pokedex-info {
     grid-area: layout-side; padding: 1rem; background: #e9e9e9;
     border-radius: 2rem 0 2rem 0;
     margin-bottom: auto;
 }
 
-.site-footer { 
+.site-footer {
     grid-area: body-footer;
     padding: 1rem; margin: 1rem;
     background: #ff8000; color: #ffffff;
