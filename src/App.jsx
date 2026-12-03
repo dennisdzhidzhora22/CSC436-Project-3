@@ -22,6 +22,8 @@ function App() {
   const filteredPokemon = pokemon ? (query ? pokemon.results.filter((p) => p.name.toLowerCase().includes(query)) : pokemon.results) : []
   const visiblePokemon = filteredPokemon.slice((page - 1) * itemsPerPage, page * itemsPerPage)
 
+  const lastPage = Math.ceil(filteredPokemon.length / itemsPerPage)
+
   return (
     <div className="app">
       <Header />
@@ -32,9 +34,9 @@ function App() {
             <input type="text" value={searchQuery} placeholder="Search"
               onChange={(e) => {setSearchQuery(e.target.value); setPage(1)}} />
           </div>
-          <button onClick={() => setPage(prevPage => prevPage + 1)} >+</button>
+          <button onClick={() => setPage(prevPage => Math.min(lastPage, prevPage + 1))} disabled={page === lastPage} >+</button>
           <p>Page {page}</p>
-          <button onClick={() => setPage(prevPage => Math.max(1, prevPage - 1))} >-</button>
+          <button onClick={() => setPage(prevPage => Math.max(1, prevPage - 1))} disabled={page === 1} >-</button>
           test123
 
           <p>{loading ? "Loading" : "Not loading"}</p>
