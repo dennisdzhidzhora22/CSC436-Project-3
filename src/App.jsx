@@ -34,9 +34,9 @@ function App() {
             <input type="text" value={searchQuery} placeholder="Search"
               onChange={(e) => {setSearchQuery(e.target.value); setPage(1)}} />
           </div>
-          <button onClick={() => setPage(prevPage => Math.min(lastPage, prevPage + 1))} disabled={page === lastPage} >+</button>
+          <button onClick={() => setPage(prevPage => Math.min(lastPage, prevPage + 1))} disabled={page === lastPage} className="page-btn" >+</button>
           <p>Page {page}</p>
-          <button onClick={() => setPage(prevPage => Math.max(1, prevPage - 1))} disabled={page === 1} >-</button>
+          <button onClick={() => setPage(prevPage => Math.max(1, prevPage - 1))} disabled={page === 1} className="page-btn" >-</button>
           test123
 
           <p>{loading ? "Loading" : "Not loading"}</p>
