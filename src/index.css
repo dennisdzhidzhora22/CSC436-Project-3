@@ -35,6 +35,9 @@ body {
     border-radius: 2rem 0 3rem 0;
     padding: 1rem;
 }
+.page-btn {
+    cursor: pointer;
+}
 .pokedex-cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -42,7 +45,9 @@ body {
 }
 .pokemon-info-card {
     display: flex; flex-direction: column;
-    background: #f7f6f2
+    background: #f7f6f2;
+    padding: 1rem;
+    border-radius: 1rem;
 }
 .pokemon-info-card-img {
     max-height: 200px;

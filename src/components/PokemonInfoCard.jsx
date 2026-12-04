@@ -13,10 +13,11 @@ export default function PokemonInfoCard({ url = "" }) {
 
     return (
         <article className="pokemon-info-card">
-            <p>{pokemonInfo?.name && capitalize(pokemonInfo.name)}</p>
-            <p>{loading ? "Loading..." : "Loaded"}</p>
-            {error && <p>{error}</p>}
+            <p className="pokemon-info-card-name">{pokemonInfo?.name && capitalize(pokemonInfo.name)}</p>
+            <p className="pokemon-info-card-loading">{loading ? "Loading..." : "Loaded"}</p>
+            {error && <p className="pokemon-info-card-error">{error}</p>}
             <img src={loading ? loadingCircle : pokemonInfo?.sprites.other["official-artwork"].front_default} className="pokemon-info-card-img" />
+            <button>View Info</button>
         </article>
     )
 }
