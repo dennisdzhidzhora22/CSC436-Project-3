@@ -56,8 +56,8 @@ body {
     margin-top: 0;
 }
 .pokemon-info-card-img {
-    max-height: 150px;
-    max-width: 150px;
+    height: 150px;
+    width: 150px;
     align-self: center;
     margin: auto;
 }
