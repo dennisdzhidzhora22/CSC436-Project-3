@@ -1,12 +1,6 @@
 import useFetch from '../hooks/useFetch'
+import { capitalize } from '../utility.js'
 import { Skeleton } from '../skeleton/Skeleton.jsx'
-
-function capitalize(str) {
-    if (str.length === 0) {
-        return str
-    }
-    return str[0].toUpperCase() + str.slice(1)
-}
 
 function SkeletonContent() {
     return (
