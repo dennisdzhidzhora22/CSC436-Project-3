@@ -52,7 +52,14 @@ body {
     display: flex; flex-direction: column;
     gap: 1rem;
 }
+.pokemon-info-card-header {
+    display: flex; flex-direction: row;
+    justify-content: space-between;
+}
 .pokemon-info-card-name {
+    margin-top: 0;
+}
+.pokemon-info-card-number {
     margin-top: 0;
 }
 .pokemon-info-card-img {

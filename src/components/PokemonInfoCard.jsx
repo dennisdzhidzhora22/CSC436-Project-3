@@ -21,7 +21,10 @@ function SkeletonContent() {
 function MainContent({ pokemonInfo }) {
     return (
         <div className="pokemon-info-card-content">
-            <h3 className="pokemon-info-card-name">{pokemonInfo?.name && capitalize(pokemonInfo.name)}</h3>
+            <header className="pokemon-info-card-header">
+                <h3 className="pokemon-info-card-name">{pokemonInfo?.name && capitalize(pokemonInfo.name)}</h3>
+                <p className="pokemon-info-card-number">{pokemonInfo?.id && "#" + pokemonInfo.id}</p>
+            </header>
             <img src={pokemonInfo?.sprites.other["official-artwork"].front_default} className="pokemon-info-card-img" />
             <button>View Info</button>
         </div>
