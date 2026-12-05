@@ -1,5 +1,5 @@
 import useFetch from '../hooks/useFetch'
-import loadingCircle from '../assets/pending_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg'
+import { Skeleton } from '../skeleton/Skeleton.jsx'
 
 function capitalize(str) {
     if (str.length === 0) {
@@ -8,16 +8,34 @@ function capitalize(str) {
     return str[0].toUpperCase() + str.slice(1)
 }
 
+function SkeletonContent() {
+    return (
+        <div className="pokemon-info-card-skeleton">
+            <Skeleton height="1.25rem" borderRadius="1rem" />
+            <Skeleton height="1rem" width="75%" borderRadius="1rem" marginBottom="0.6rem" />
+            <Skeleton height="150px" borderRadius="0.75rem" />
+        </div>
+    )
+}
+
+function MainContent({ pokemonInfo }) {
+    return (
+        <div className="pokemon-info-card-content">
+            <h3 className="pokemon-info-card-name">{pokemonInfo?.name && capitalize(pokemonInfo.name)}</h3>
+            <img src={pokemonInfo?.sprites.other["official-artwork"].front_default} className="pokemon-info-card-img" />
+            <button>View Info</button>
+        </div>
+    )
+}
+
 export default function PokemonInfoCard({ url = "" }) {
     const { data: pokemonInfo, loading, error } = useFetch(url, 200)
 
     return (
         <article className="pokemon-info-card">
-            <p className="pokemon-info-card-name">{pokemonInfo?.name && capitalize(pokemonInfo.name)}</p>
-            <p className="pokemon-info-card-loading">{loading ? "Loading..." : "Loaded"}</p>
+            {loading && <SkeletonContent />}
             {error && <p className="pokemon-info-card-error">{error}</p>}
-            <img src={loading ? loadingCircle : pokemonInfo?.sprites.other["official-artwork"].front_default} className="pokemon-info-card-img" />
-            <button>View Info</button>
+            {pokemonInfo && <MainContent pokemonInfo={pokemonInfo} />}
         </article>
     )
 }
