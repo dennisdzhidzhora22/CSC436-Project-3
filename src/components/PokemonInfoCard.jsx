@@ -18,7 +18,7 @@ function SkeletonContent() {
     )
 }
 
-function MainContent({ pokemonInfo }) {
+function MainContent({ pokemonInfo, onViewInfo }) {
     return (
         <div className="pokemon-info-card-content">
             <header className="pokemon-info-card-header">
@@ -26,19 +26,19 @@ function MainContent({ pokemonInfo }) {
                 <p className="pokemon-info-card-number">{pokemonInfo?.id && "#" + pokemonInfo.id}</p>
             </header>
             <img src={pokemonInfo?.sprites.other["official-artwork"].front_default} className="pokemon-info-card-img" />
-            <button>View Info</button>
+            <button onClick={() => onViewInfo(pokemonInfo)}>View Info</button>
         </div>
     )
 }
 
-export default function PokemonInfoCard({ url = "" }) {
+export default function PokemonInfoCard({ url = "", onViewInfo }) {
     const { data: pokemonInfo, loading, error } = useFetch(url, 200)
 
     return (
         <article className="pokemon-info-card">
             {loading && <SkeletonContent />}
             {error && <p className="pokemon-info-card-error">{error}</p>}
-            {pokemonInfo && <MainContent pokemonInfo={pokemonInfo} />}
+            {pokemonInfo && <MainContent pokemonInfo={pokemonInfo} onViewInfo={onViewInfo} />}
         </article>
     )
 }

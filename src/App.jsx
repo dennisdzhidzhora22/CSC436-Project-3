@@ -13,6 +13,7 @@ function App() {
   const [searchQuery, setSearchQuery] = useState("")
   const [page, setPage] = useState(1)
   const itemsPerPage = 25
+  const [selectedPokemonInfo, setSelectedPokemonInfo] = useState(null)
 
   // Fetch references to all Pokemon (not their actual data yet, just a list of them)
   const { data: pokemon, loading, error } = useFetch("https://pokeapi.co/api/v2/pokemon?limit=1351")
@@ -23,6 +24,10 @@ function App() {
   const visiblePokemon = filteredPokemon.slice((page - 1) * itemsPerPage, page * itemsPerPage)
 
   const lastPage = Math.ceil(filteredPokemon.length / itemsPerPage)
+
+  const handleViewInfo = (pokemonInfo) => {
+    setSelectedPokemonInfo(pokemonInfo)
+  }
 
   return (
     <div className="app">
@@ -44,11 +49,11 @@ function App() {
           <p>{pokemon && pokemon.length !== 0 ? "We have the Pokemon" : "Blank"}</p>
 
           <div className="pokedex-cards">
-            {visiblePokemon.map((pkmn) => <PokemonInfoCard key={pkmn.url} url={pkmn.url} name={pkmn.name} />)}
+            {visiblePokemon.map((pkmn) => <PokemonInfoCard key={pkmn.url} url={pkmn.url} onViewInfo={handleViewInfo}/>)}
           </div>
         </section>
 
-        <PokedexInfoSidebar />
+        <PokedexInfoSidebar selectedPokemon={selectedPokemonInfo} />
       </main>
 
       <Footer />
