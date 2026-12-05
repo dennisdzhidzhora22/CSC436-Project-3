@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { cachedFetch } from '../pokemonCache'
+import { cachedFetch, isCached } from '../pokemonCache'
 
 export default function useFetch(url, delay = 0) {
   const [data, setData] = useState(null)
@@ -10,7 +10,7 @@ export default function useFetch(url, delay = 0) {
     let alive = true
 
     async function load() {
-      if (delay) await new Promise(resolve => setTimeout(resolve, delay))
+      if (delay && !isCached(url)) await new Promise(resolve => setTimeout(resolve, delay))
       if (!alive) return
 
       try {

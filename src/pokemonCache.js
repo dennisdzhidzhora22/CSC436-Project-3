@@ -1,7 +1,11 @@
 const cache = new Map();
 
+export function isCached(url) {
+    return cache.has(url)
+}
+
 export function cachedFetch(url) {
-    if (!cache.has(url)) {
+    if (!isCached(url)) {
         async function getPromise() {
             try {
                 const res = await fetch(url)
