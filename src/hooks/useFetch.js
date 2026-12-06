@@ -5,6 +5,7 @@ export default function useFetch(url, delay = 0) {
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     let alive = true
@@ -30,7 +31,9 @@ export default function useFetch(url, delay = 0) {
 
     return () => { alive = false }
 
-  }, [url, delay])
+  }, [url, delay, attempt])
 
-  return { data, loading, error }
+  const retry = () => setAttempt(attempt => attempt + 1)
+
+  return { data, loading, error, retry }
 }
