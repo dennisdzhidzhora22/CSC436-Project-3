@@ -35,6 +35,11 @@ body {
     border-radius: 2rem 0 3rem 0;
     padding: 1rem;
 }
+.filters {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
 .page-btn {
     cursor: pointer;
 }

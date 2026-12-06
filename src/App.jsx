@@ -38,15 +38,15 @@ function App() {
           <div className="filters">
             <input type="text" value={searchQuery} placeholder="Search"
               onChange={(e) => {setSearchQuery(e.target.value); setPage(1)}} />
+            <div className="page-controller">
+              <button onClick={() => setPage(prevPage => Math.max(1, prevPage - 1))} disabled={page === 1} className="page-btn" >-</button>
+              <span>Page {page}</span>
+              <button onClick={() => setPage(prevPage => Math.min(lastPage, prevPage + 1))} disabled={page === lastPage} className="page-btn" >+</button>
+            </div>
           </div>
-          <button onClick={() => setPage(prevPage => Math.min(lastPage, prevPage + 1))} disabled={page === lastPage} className="page-btn" >+</button>
-          <p>Page {page}</p>
-          <button onClick={() => setPage(prevPage => Math.max(1, prevPage - 1))} disabled={page === 1} className="page-btn" >-</button>
-          test123
 
           <p>{loading ? "Loading" : "Not loading"}</p>
           <p>{error != null ? error : ""}</p>
-          <p>{pokemon && pokemon.length !== 0 ? "We have the Pokemon" : "Blank"}</p>
 
           <div className="pokedex-cards">
             {visiblePokemon.map((pkmn) => <PokemonInfoCard key={pkmn.url} url={pkmn.url} onViewInfo={handleViewInfo}/>)}
