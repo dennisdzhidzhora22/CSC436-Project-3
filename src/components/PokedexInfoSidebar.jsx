@@ -18,7 +18,6 @@ function MainContent({ pokemonInfo }) {
             </div>
             <p className="pokedex-info-sidebar-text">Height: {pokemonInfo?.height / 10}m</p>
             <p className="pokedex-info-sidebar-text">Weight: {pokemonInfo?.weight / 10}kg</p>
-            <p className="pokedex-info-sidebar-text">Stats:</p>
         </div>
     )
 }
