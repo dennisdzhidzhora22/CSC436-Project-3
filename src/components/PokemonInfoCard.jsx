@@ -20,7 +20,7 @@ function MainContent({ pokemonInfo, onViewInfo }) {
                 <p className="pokemon-info-card-number">{pokemonInfo?.id && "#" + pokemonInfo.id}</p>
             </header>
             <img src={pokemonInfo?.sprites.other["official-artwork"].front_default} className="pokemon-info-card-img" />
-            <button onClick={() => onViewInfo(pokemonInfo)}>View Info</button>
+            <button className="pokemon-info-card-view-info-btn" onClick={() => onViewInfo(pokemonInfo)}>View Info</button>
         </div>
     )
 }
