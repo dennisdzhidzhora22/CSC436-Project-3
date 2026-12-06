@@ -6,7 +6,7 @@ function SkeletonContent() {
     return (
         <div className="pokemon-info-card-skeleton">
             <Skeleton height="1.25rem" borderRadius="1rem" />
-            <Skeleton height="1rem" width="75%" borderRadius="1rem" marginBottom="0.6rem" />
+            <Skeleton height="1rem" width="75%" borderRadius="1rem" marginBottom="1.9rem" />
             <Skeleton height="150px" borderRadius="0.75rem" />
         </div>
     )
