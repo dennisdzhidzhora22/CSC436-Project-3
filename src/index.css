@@ -41,6 +41,7 @@ body {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    align-items: center;
 }
 .search-bar {
     border: none;
@@ -59,6 +60,12 @@ body {
 }
 .page-btn:disabled {
     background-color: #6faeed;
+}
+.debug-checkboxes {
+    display: flex; flex-direction: column;
+}
+.pokedex-error {
+    margin: 0;
 }
 .pokedex-cards {
     display: grid;

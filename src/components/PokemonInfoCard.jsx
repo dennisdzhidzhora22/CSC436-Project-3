@@ -25,13 +25,22 @@ function MainContent({ pokemonInfo, onViewInfo }) {
     )
 }
 
-export default function PokemonInfoCard({ url = "", onViewInfo }) {
+function ErrorContent({ error }) {
+    return (
+        <div className="pokemon-info-card-error">
+            Error: {error}
+        </div>
+    )
+}
+
+export default function PokemonInfoCard({ url = "", onViewInfo, simulateError = false }) {
+    if (simulateError) url += "errortest"
     const { data: pokemonInfo, loading, error } = useFetch(url, 200)
 
     return (
         <article className="pokemon-info-card">
             {loading && <SkeletonContent />}
-            {error && <p className="pokemon-info-card-error">{error}</p>}
+            {error && <ErrorContent error={error} />}
             {pokemonInfo && <MainContent pokemonInfo={pokemonInfo} onViewInfo={onViewInfo} />}
         </article>
     )

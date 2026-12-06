@@ -15,6 +15,9 @@ function App() {
   const itemsPerPage = 25
   const [selectedPokemonInfo, setSelectedPokemonInfo] = useState(null)
 
+  const [listFetchSimulateError, setListFetchSimulateError] = useState(false)
+  const [cardFetchSimulateError, setCardFetchSimulateError] = useState(false)
+
   // Fetch references to all Pokemon (not their actual data yet, just a list of them)
   const { data: pokemon, loading, error } = useFetch("https://pokeapi.co/api/v2/pokemon?limit=1351")
 
@@ -27,6 +30,12 @@ function App() {
 
   const handleViewInfo = (pokemonInfo) => {
     setSelectedPokemonInfo(pokemonInfo)
+  }
+  const handleListFetchSimulateError = () => {
+    setListFetchSimulateError(listFetchSimulateError => !listFetchSimulateError)
+  }
+  const handleCardFetchSimulateError = () => {
+    setCardFetchSimulateError(cardFetchSimulateError => !cardFetchSimulateError)
   }
 
   return (
@@ -43,13 +52,22 @@ function App() {
               <span> Page {page} </span>
               <button onClick={() => setPage(prevPage => Math.min(lastPage, prevPage + 1))} disabled={page === lastPage} className="page-btn" >→</button>
             </div>
+            <div className="debug-checkboxes">
+              <label>
+                <input type="checkbox" checked={listFetchSimulateError} onChange={() => handleListFetchSimulateError()} />
+                Simulate Pokemon List Fetch Error
+              </label>
+              <label>
+                <input type="checkbox" checked={cardFetchSimulateError} onChange={() => handleCardFetchSimulateError()} />
+                Simulate Card Fetch Error
+              </label>
+            </div>
           </div>
 
-          <p>{loading ? "Loading" : "Not loading"}</p>
-          <p>{error != null ? error : ""}</p>
+          <p className="pokedex-error">{error != null ? error : "test"}</p>
 
           <div className="pokedex-cards">
-            {visiblePokemon.map((pkmn) => <PokemonInfoCard key={pkmn.url} url={pkmn.url} onViewInfo={handleViewInfo}/>)}
+            {visiblePokemon.map((pkmn) => <PokemonInfoCard key={pkmn.url} url={pkmn.url} onViewInfo={handleViewInfo} simulateError={cardFetchSimulateError} />)}
           </div>
         </section>
 
