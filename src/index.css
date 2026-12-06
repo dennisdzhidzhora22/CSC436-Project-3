@@ -32,8 +32,10 @@ body {
 
 .pokedex-grid {
     grid-area: layout-main; background: #e3e3e7;
+    display: flex; flex-direction: column;
     border-radius: 2rem 0 3rem 0;
     padding: 1rem;
+    gap: 0.5rem;
 }
 .filters {
     display: flex;
@@ -56,7 +58,7 @@ body {
     background-color: #005bb5;
 }
 .page-btn:disabled {
-    background-color: #3d76af;
+    background-color: #6faeed;
 }
 .pokedex-cards {
     display: grid;
