@@ -113,6 +113,9 @@ body {
     display: flex; flex-direction: column;
     gap: 1rem;
 }
+.pokemon-info-card-error {
+    height: 15.525rem;
+}
 
 .pokedex-info {
     grid-area: layout-side; padding: 1rem; background: #e3e3e7;
