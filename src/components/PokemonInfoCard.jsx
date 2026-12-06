@@ -25,22 +25,23 @@ function MainContent({ pokemonInfo, onViewInfo }) {
     )
 }
 
-function ErrorContent({ error }) {
+function ErrorContent({ error, onRetry }) {
     return (
         <div className="pokemon-info-card-error">
-            Error: {error}
+            <h3 className="pokemon-info-card-name">Couldn't fetch this Pokemon: Error {error}</h3>
+            <button onClick={onRetry} >Retry</button>
         </div>
     )
 }
 
 export default function PokemonInfoCard({ url = "", onViewInfo, simulateError = false }) {
     if (simulateError) url += "errortest"
-    const { data: pokemonInfo, loading, error } = useFetch(url, 200)
+    const { data: pokemonInfo, loading, error, retry } = useFetch(url, 200)
 
     return (
         <article className="pokemon-info-card">
             {loading && <SkeletonContent />}
-            {error && <ErrorContent error={error} />}
+            {error && <ErrorContent error={error} onRetry={retry} />}
             {pokemonInfo && <MainContent pokemonInfo={pokemonInfo} onViewInfo={onViewInfo} />}
         </article>
     )
