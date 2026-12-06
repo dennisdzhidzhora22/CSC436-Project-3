@@ -14,6 +14,7 @@ export default function useFetch(url, delay = 0) {
       if (!alive) return
 
       try {
+        setData(null)
         setLoading(true)
         setError(null)
 
