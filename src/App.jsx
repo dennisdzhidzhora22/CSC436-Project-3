@@ -36,7 +36,7 @@ function App() {
       <main className="layout">
         <section className="pokedex-grid">
           <div className="filters">
-            <input type="text" value={searchQuery} placeholder="Search"
+            <input className="search-bar" type="text" value={searchQuery} placeholder="Search"
               onChange={(e) => {setSearchQuery(e.target.value); setPage(1)}} />
             <div className="page-controller">
               <button onClick={() => setPage(prevPage => Math.max(1, prevPage - 1))} disabled={page === 1} className="page-btn" >←</button>
