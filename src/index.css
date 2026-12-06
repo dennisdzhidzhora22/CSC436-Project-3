@@ -41,7 +41,17 @@ body {
     justify-content: space-between;
 }
 .page-btn {
+    background-color: #0080ff; color: #ffffff;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.4rem;
     cursor: pointer;
+}
+.page-btn:hover:not(:disabled) {
+    background-color: #005bb5;
+}
+.page-btn:disabled {
+    background-color: #3d76af;
 }
 .pokedex-cards {
     display: grid;
