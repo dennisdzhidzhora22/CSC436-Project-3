@@ -46,3 +46,11 @@ export default function PokemonInfoCard({ url = "", onViewInfo, simulateError = 
         </article>
     )
 }
+
+export function PokemonSkeletonCard() {
+    return (
+        <article className="pokemon-info-card">
+            <SkeletonContent />
+        </article>
+    )
+}
