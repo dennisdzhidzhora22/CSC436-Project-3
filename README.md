@@ -3,7 +3,7 @@
 ## Description: 
 This page is a Pokedex allowing users to look through all Pokemon and view some basic info about them. Users can also filter the Pokemon they see by name in the search bar.
 
-The API used for this project is [https://pokeapi.co/](pokeapi.co).
+The API used for this project is [pokeapi.co](https://pokeapi.co/).
 
 ## How to run:
 With a terminal opened in this directory, run `npm install` followed by `npm run dev`, then open the given localhost link in a browser.
