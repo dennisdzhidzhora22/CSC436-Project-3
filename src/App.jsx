@@ -20,7 +20,10 @@ function App() {
   const [cardFetchSimulateError, setCardFetchSimulateError] = useState(false)
 
   // Fetch references to all Pokemon (not their actual data yet, just a list of them)
-  const { data: pokemon, loading, error } = useFetch("https://pokeapi.co/api/v2/pokemon?limit=1351")
+  let url = "https://pokeapi.co/api/v2/pokemon?limit=1351"
+  if (listFetchSimulateError) url = "errortest" + url
+  console.log(url)
+  const { data: pokemon, loading, error } = useFetch(url)
 
   // Filter references to Pokemon that are visible by searchQuery and page
   const query = searchQuery.toLowerCase().trim();
