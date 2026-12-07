@@ -5,6 +5,7 @@ import viteLogo from './assets/vite.svg'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import PokemonInfoCard from './components/PokemonInfoCard.jsx'
+import { PokemonSkeletonCard } from './components/PokemonInfoCard.jsx'
 import PokedexInfoSidebar from './components/PokedexInfoSidebar.jsx'
 import useFetch from './hooks/useFetch.js'
 import './App.css'
@@ -67,7 +68,8 @@ function App() {
           <p className="pokedex-error">{error != null ? error : "test"}</p>
 
           <div className="pokedex-cards">
-            {visiblePokemon.map((pkmn) => <PokemonInfoCard key={pkmn.url} url={pkmn.url} onViewInfo={handleViewInfo} simulateError={cardFetchSimulateError} />)}
+            {loading && Array.from({ length: itemsPerPage }, (_, index) => <PokemonSkeletonCard key={index} />)}
+            {pokemon && visiblePokemon.map((pkmn) => <PokemonInfoCard key={pkmn.url} url={pkmn.url} onViewInfo={handleViewInfo} simulateError={cardFetchSimulateError} />)}
           </div>
         </section>
 
