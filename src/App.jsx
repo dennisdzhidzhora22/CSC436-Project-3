@@ -1,14 +1,10 @@
-import { useState, useEffect } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useState } from 'react'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import PokemonInfoCard from './components/PokemonInfoCard.jsx'
 import { PokemonSkeletonCard } from './components/PokemonInfoCard.jsx'
 import PokedexInfoSidebar from './components/PokedexInfoSidebar.jsx'
 import useFetch from './hooks/useFetch.js'
-import './App.css'
 
 function ErrorContent({ error, onRetry }) {
   return (
