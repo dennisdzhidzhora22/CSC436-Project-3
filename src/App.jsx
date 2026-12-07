@@ -13,7 +13,7 @@ import './App.css'
 function ErrorContent({ error, onRetry }) {
   return (
     <div>
-      <h3 className="pokedex-error">Couldn't fetch main Pokemon list: {error}</h3>
+      <h3 className="pokedex-error">Couldn't load Pokedex: {error}</h3>
       <button onClick={onRetry}>Retry</button>
     </div>
   )
