@@ -26,7 +26,7 @@ function App() {
   const filteredPokemon = pokemon ? (query ? pokemon.results.filter((p) => p.name.toLowerCase().includes(query)) : pokemon.results) : []
   const visiblePokemon = filteredPokemon.slice((page - 1) * itemsPerPage, page * itemsPerPage)
 
-  const lastPage = Math.ceil(filteredPokemon.length / itemsPerPage)
+  const lastPage = Math.max(Math.ceil(filteredPokemon.length / itemsPerPage), 1)
 
   const handleViewInfo = (pokemonInfo) => {
     setSelectedPokemonInfo(pokemonInfo)
