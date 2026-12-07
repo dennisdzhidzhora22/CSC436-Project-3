@@ -10,6 +10,15 @@ import PokedexInfoSidebar from './components/PokedexInfoSidebar.jsx'
 import useFetch from './hooks/useFetch.js'
 import './App.css'
 
+function ErrorContent({ error, onRetry }) {
+  return (
+    <div>
+      <h3 className="pokedex-error">Couldn't fetch main Pokemon list: {error}</h3>
+      <button onClick={onRetry}>Retry</button>
+    </div>
+  )
+}
+
 function App() {
   const [searchQuery, setSearchQuery] = useState("")
   const [page, setPage] = useState(1)
@@ -23,7 +32,7 @@ function App() {
   let url = "https://pokeapi.co/api/v2/pokemon?limit=1351"
   if (listFetchSimulateError) url = "errortest" + url
   console.log(url)
-  const { data: pokemon, loading, error } = useFetch(url)
+  const { data: pokemon, loading, error, retry } = useFetch(url)
 
   // Filter references to Pokemon that are visible by searchQuery and page
   const query = searchQuery.toLowerCase().trim();
@@ -68,8 +77,7 @@ function App() {
             </div>
           </div>
 
-          <p className="pokedex-error">{error != null ? error : "test"}</p>
-
+          {error && <ErrorContent error={error} onRetry={retry} />}
           <div className="pokedex-cards">
             {loading && Array.from({ length: itemsPerPage }, (_, index) => <PokemonSkeletonCard key={index} />)}
             {pokemon && visiblePokemon.map((pkmn) => <PokemonInfoCard key={pkmn.url} url={pkmn.url} onViewInfo={handleViewInfo} simulateError={cardFetchSimulateError} />)}
