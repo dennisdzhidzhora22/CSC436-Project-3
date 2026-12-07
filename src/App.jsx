@@ -78,6 +78,7 @@ function App() {
           </div>
 
           {error && <ErrorContent error={error} onRetry={retry} />}
+          {pokemon && visiblePokemon.length === 0 && <h2>No matching Pokemon found.</h2>}
           <div className="pokedex-cards">
             {loading && Array.from({ length: itemsPerPage }, (_, index) => <PokemonSkeletonCard key={index} />)}
             {pokemon && visiblePokemon.map((pkmn) => <PokemonInfoCard key={pkmn.url} url={pkmn.url} onViewInfo={handleViewInfo} simulateError={cardFetchSimulateError} />)}
